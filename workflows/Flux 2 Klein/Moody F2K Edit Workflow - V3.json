@@ -1,0 +1,934 @@
+{
+  "40": {
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "42": {
+    "inputs": {
+      "conditioning": [
+        "45",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "45": {
+    "inputs": {
+      "text": "Remove her clothes and change to the clothes in image 2",
+      "clip": [
+        "446",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "46": {
+    "inputs": {
+      "unet_name": "moody-desire-v3.1_00001_.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "64": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_cmsjj_00007_.png&type=temp&subfolder=&rand=0.6968811340916018"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_cmsjj_00008_.png&type=temp&subfolder=&rand=0.402744461295909"
+          }
+        ]
+      },
+      "image_a": [
+        "452",
+        0
+      ],
+      "image_b": [
+        "452",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "SD Upscale Comapre",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "171": {
+    "inputs": {
+      "model_name": "4x-ClearRealityV1.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Load Upscale Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "172": {
+    "inputs": {
+      "value": "(a*b + (96 * 2))/2",
+      "a": [
+        "450",
+        1
+      ],
+      "b": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "SimpleMath+",
+    "_meta": {
+      "title": "Calculate optimized height",
+      "cnr_id": "comfyui_essentials",
+      "ver": "1.1.0"
+    }
+  },
+  "175": {
+    "inputs": {
+      "value": 2
+    },
+    "class_type": "FloatConstant",
+    "_meta": {
+      "title": "SD Upscale Factor (放大大小）",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "1.2.7"
+    }
+  },
+  "176": {
+    "inputs": {
+      "value": "(a*b + (96 * 2))/2",
+      "a": [
+        "450",
+        0
+      ],
+      "b": [
+        "175",
+        0
+      ]
+    },
+    "class_type": "SimpleMath+",
+    "_meta": {
+      "title": "Calculate optimized width",
+      "cnr_id": "comfyui_essentials",
+      "ver": "1.1.0"
+    }
+  },
+  "443": {
+    "inputs": {
+      "width": [
+        "612",
+        0
+      ],
+      "height": [
+        "612",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image (Base Dimensions) 初始大小",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "446": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "46",
+        0
+      ],
+      "clip": [
+        "627",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "450": {
+    "inputs": {
+      "image": [
+        "452",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "452": {
+    "inputs": {
+      "samples": [
+        "641",
+        0
+      ],
+      "vae": [
+        "40",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "454": {
+    "inputs": {
+      "seed": 1029742993627510
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "574": {
+    "inputs": {
+      "pixels": [
+        "609",
+        0
+      ],
+      "vae": [
+        "40",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "580": {
+    "inputs": {
+      "image": "pasted/image (122).png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "1ST Reference / 第一参考图",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.27"
+    }
+  },
+  "583": {
+    "inputs": {
+      "conditioning": [
+        "45",
+        0
+      ],
+      "latent": [
+        "574",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Set Reference Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.8.2"
+    }
+  },
+  "584": {
+    "inputs": {
+      "conditioning": [
+        "42",
+        0
+      ],
+      "latent": [
+        "574",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Set Reference Latent",
+      "cnr_id": "comfy-core",
+      "ver": "0.8.2"
+    }
+  },
+  "588": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_raqat_00053_.png&type=temp&subfolder=&rand=0.9043272840354613"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_raqat_00054_.png&type=temp&subfolder=&rand=0.9701669622784067"
+          }
+        ]
+      },
+      "image_a": [
+        "452",
+        0
+      ],
+      "image_b": [
+        "580",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Image Comparer (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610050029"
+    }
+  },
+  "590": {
+    "inputs": {
+      "conditioning": [
+        "591",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "591": {
+    "inputs": {
+      "text": "realistic, 真实皮肤，超高清，极致细节，高对比度，清晰的光影细节，8K画质。嘟嘴",
+      "clip": [
+        "627",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "SD UPSCALE Prompt / SD 放大提示词",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "609": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "largest_size": 1920,
+      "image": [
+        "580",
+        0
+      ]
+    },
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "Set longest width 设置最长边",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "612": {
+    "inputs": {
+      "image": [
+        "609",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "627": {
+    "inputs": {
+      "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "641": {
+    "inputs": {
+      "seed": [
+        "454",
+        0
+      ],
+      "steps": 4,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "beta",
+      "denoise": 1,
+      "model": [
+        "446",
+        0
+      ],
+      "positive": [
+        "583",
+        0
+      ],
+      "negative": [
+        "584",
+        0
+      ],
+      "latent_image": [
+        "443",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "655": {
+    "inputs": {
+      "model_name": "1xSkinContrast-SuperUltraCompact.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Load Upscale Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "658": {
+    "inputs": {
+      "mask": [
+        "694",
+        1
+      ]
+    },
+    "class_type": "MaskPreview",
+    "_meta": {
+      "title": "Preview Mask",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "660": {
+    "inputs": {
+      "conditioning": [
+        "702",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "664": {
+    "inputs": {
+      "segs": [
+        "667",
+        0
+      ]
+    },
+    "class_type": "SegsToCombinedMask",
+    "_meta": {
+      "title": "SEGS to MASK (combined)",
+      "cnr_id": "comfyui-impact-pack",
+      "ver": "8.28.3"
+    }
+  },
+  "667": {
+    "inputs": {
+      "target": "confidence",
+      "order": true,
+      "take_start": 0,
+      "take_count": 2,
+      "segs": [
+        "668",
+        0
+      ]
+    },
+    "class_type": "ImpactSEGSOrderedFilter",
+    "_meta": {
+      "title": "SEGS Filter (ordered)",
+      "cnr_id": "comfyui-impact-pack",
+      "ver": "8.28.3"
+    }
+  },
+  "668": {
+    "inputs": {
+      "threshold": 0.5,
+      "dilation": 10,
+      "crop_factor": 2,
+      "drop_size": 1,
+      "labels": "all",
+      "bbox_detector": [
+        "669",
+        0
+      ],
+      "image": [
+        "452",
+        0
+      ]
+    },
+    "class_type": "BboxDetectorSEGS",
+    "_meta": {
+      "title": "BBOX Detector (SEGS)",
+      "cnr_id": "comfyui-impact-pack",
+      "ver": "8.28.3"
+    }
+  },
+  "669": {
+    "inputs": {
+      "model_name": "bbox/face_yolov8m.pt"
+    },
+    "class_type": "UltralyticsDetectorProvider",
+    "_meta": {
+      "title": "UltralyticsDetectorProvider",
+      "cnr_id": "comfyui-impact-subpack",
+      "ver": "1.3.5"
+    }
+  },
+  "670": {
+    "inputs": {
+      "mask": [
+        "664",
+        0
+      ]
+    },
+    "class_type": "MaskPreview+",
+    "_meta": {
+      "title": "🔧 Mask Preview",
+      "cnr_id": "comfyui_essentials",
+      "ver": "1.1.0"
+    }
+  },
+  "671": {
+    "inputs": {
+      "upscale_model": [
+        "655",
+        0
+      ],
+      "image": [
+        "694",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Upscale Image (using Model)",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "672": {
+    "inputs": {
+      "seed": 353379965702863
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "677": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "46",
+        0
+      ],
+      "clip": [
+        "627",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610050029"
+    }
+  },
+  "678": {
+    "inputs": {
+      "text": "Lisu, 19 years old cute chinese girl, ",
+      "clip": [
+        "677",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Detailer CLIP Text Encode (Positive Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.48"
+    }
+  },
+  "681": {
+    "inputs": {
+      "conditioning": [
+        "678",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "686": {
+    "inputs": {
+      "blend_factor": 0.2,
+      "blend_mode": "normal",
+      "image1": [
+        "694",
+        0
+      ],
+      "image2": [
+        "671",
+        0
+      ]
+    },
+    "class_type": "ImageBlend",
+    "_meta": {
+      "title": "Intensity - 强度",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "687": {
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "677",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "690": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_kmdch_00003_.png&type=temp&subfolder=&rand=0.28426162125405563"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_kmdch_00004_.png&type=temp&subfolder=&rand=0.9633669249481704"
+          }
+        ]
+      },
+      "image_a": [
+        "686",
+        0
+      ],
+      "image_b": [
+        "694",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Skin Contrast Compare",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "691": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_eqnob_00002_.png&type=temp&subfolder=&rand=0.4409053140444821"
+          }
+        ]
+      },
+      "image_a": [
+        "452",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Detailer Compare",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "692": {
+    "inputs": {
+      "combined": false,
+      "crop_factor": 3.3,
+      "bbox_fill": false,
+      "drop_size": 10,
+      "contour_fill": true,
+      "mask": [
+        "696",
+        0
+      ]
+    },
+    "class_type": "MaskToSEGS",
+    "_meta": {
+      "title": "MASK to SEGS",
+      "cnr_id": "comfyui-impact-pack",
+      "ver": "8.28.3"
+    }
+  },
+  "693": {
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "698",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "694": {
+    "inputs": {
+      "image": "$694-0",
+      "block": false,
+      "restore_mask": "if_same_size",
+      "images": [
+        "452",
+        0
+      ]
+    },
+    "class_type": "PreviewBridge",
+    "_meta": {
+      "title": "Mask Inpaint Area 涂抹重绘区域",
+      "cnr_id": "comfyui-impact-pack",
+      "ver": "8.28.3"
+    }
+  },
+  "696": {
+    "inputs": {
+      "dilation": 64,
+      "mask": [
+        "694",
+        1
+      ]
+    },
+    "class_type": "ImpactDilateMask",
+    "_meta": {
+      "title": "Dilate Mask 扩展涂抹区域",
+      "cnr_id": "comfyui-impact-pack",
+      "ver": "8.28.3"
+    }
+  },
+  "698": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "46",
+        0
+      ],
+      "clip": [
+        "627",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610050029"
+    }
+  },
+  "699": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_kdadm_00047_.png&type=temp&subfolder=&rand=0.5331805467869711"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_kdadm_00048_.png&type=temp&subfolder=&rand=0.03648202776901599"
+          }
+        ]
+      },
+      "image_a": [
+        "694",
+        0
+      ],
+      "image_b": [
+        "694",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Detailer Compare",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "700": {
+    "inputs": {
+      "seed": 470193541057076
+    },
+    "class_type": "Seed (rgthree)",
+    "_meta": {
+      "title": "Seed (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2610050029"
+    }
+  },
+  "701": {
+    "inputs": {
+      "filename_prefix": "image/2026-11-24/F2K-094515",
+      "images": [
+        "686",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "702": {
+    "inputs": {
+      "text": "Pussy, Vagina, 阴道，阴蒂，阴唇, cum，精液，精液从阴道口流出,cum in pussy, pussy spread",
+      "clip": [
+        "698",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Detailer CLIP Text Encode (Positive Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  },
+  "704": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_hnpxp_00001_.png&type=temp&subfolder=&rand=0.6537964734752999"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_hnpxp_00002_.png&type=temp&subfolder=&rand=0.014574697352079946"
+          }
+        ]
+      },
+      "image_a": [
+        "686",
+        0
+      ],
+      "image_b": [
+        "452",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Detailer Compare (with SD upscale) 跟SD放大原图对比",
+      "cnr_id": "rgthree-comfy",
+      "ver": "1.0.2512112053"
+    }
+  },
+  "706": {
+    "inputs": {
+      "lora_name": "Flux2-Klein-9B-consistency-V2.safetensors",
+      "strength_model": 0.54,
+      "model": [
+        "446",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Load LoRA",
+      "cnr_id": "comfy-core",
+      "ver": "0.46.2"
+    }
+  }
+}
