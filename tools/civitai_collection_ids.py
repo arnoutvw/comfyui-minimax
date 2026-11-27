@@ -38,6 +38,21 @@ import urllib.request
 
 API = "https://civitai.com/api/v1"
 DEFAULT_TYPES = ("LORA", "Checkpoint")
+# The /models enum is exact-case ("Checkpoint"); users type "checkpoint".
+ALLOWED_TYPES = (
+    "Checkpoint", "TextualInversion", "Hypernetwork", "AestheticGradient",
+    "LORA", "LoCon", "DoRA", "Controlnet", "Upscaler", "MotionModule", "VAE",
+    "TextEncoder", "UNet", "CLIPVision", "Poses", "Wildcards", "Workflows",
+    "ComfyWorkflows", "Detection", "VisionLanguage", "CLIP", "LLM", "Other",
+)
+
+
+def resolve_type(user_type: str):
+    lowered = user_type.strip().lower()
+    for allowed in ALLOWED_TYPES:
+        if allowed.lower() == lowered:
+            return allowed
+    return None
 
 
 class CivitaiError(RuntimeError):
@@ -46,7 +61,9 @@ class CivitaiError(RuntimeError):
 
 def api_url(path: str, token: str, **params) -> str:
     params["token"] = token
-    return f"{API}/{path}?{urllib.parse.urlencode(params)}"
+    # doseq repeats list-valued params as one pair per item, matching the
+    # server's one-type-per-`types=` requirement.
+    return f"{API}/{path}?{urllib.parse.urlencode(params, doseq=True)}"
 
 
 def api_get_json(url: str) -> dict:
@@ -56,7 +73,15 @@ def api_get_json(url: str) -> dict:
 
 
 def fetch_items(collection_id: int, token: str, limit: int = 100) -> list:
-    """Page through a collection's items, following metadata.nextPage."""
+    """Page through a collection's items, following metadata.nextPage.
+
+    CivitAI's public Collections API only ever exposes collection metadata —
+    there is no member-listing route, and private collections 404 even with a
+    valid token. When items cannot be read, callers fall back to
+    fetch_liked_models, which returns the caller's bookmark/liked models
+    (the same set the website's collection page shows for the default
+    collection).
+    """
     items: list = []
     url = api_url(f"collections/{collection_id}/items", token, limit=limit)
     while url:
@@ -71,6 +96,42 @@ def fetch_items(collection_id: int, token: str, limit: int = 100) -> list:
             next_url = f"{next_url}{separator}token={token}"
         url = next_url
     return items
+
+
+def fetch_collection_meta(collection_id: int, token: str) -> dict:
+    return api_get_json(api_url(f"collections/{collection_id}", token))
+
+
+def fetch_liked_models(token: str, types: tuple, limit: int = 100) -> list:
+    """Page /api/v1/models?favorites=true — the caller's liked models.
+
+    The endpoint takes one model type per repeated `types=` query pair (a CSV
+    value is a ZodError) and filters server-side with `baseModels=`; here we
+    pass the type filter through and leave base-model matching to the same
+    client-side substring filter the collection path uses.
+    """
+    models: list = []
+    resolved = []
+    for raw in types:
+        canonical = resolve_type(raw)
+        if canonical is None:
+            print(f"warning: ignoring unknown model type {raw!r}", file=sys.stderr)
+            continue
+        resolved.append(canonical)
+    url = api_url("models", token, favorites=True, limit=limit,
+                  **{"types": resolved or []})
+    while url:
+        page = api_get_json(url)
+        batch = page.get("items") or []
+        models.extend(batch)
+        next_url = (page.get("metadata") or {}).get("nextPage")
+        if not next_url or not batch:
+            break
+        if "token=" not in next_url:
+            separator = "&" if "?" in next_url else "?"
+            next_url = f"{next_url}{separator}token={token}"
+        url = next_url
+    return models
 
 
 def match_base(item: dict, base_filters: tuple) -> bool:
@@ -208,22 +269,29 @@ def main(argv=None) -> int:
 
     try:
         items = fetch_items(args.collection, args.token)
+        source = f"collection {args.collection}"
     except urllib.error.HTTPError as error:
-        if error.code in (401, 403):
-            print("CivitAI rejected the token (HTTP %s)" % error.code,
-                  file=sys.stderr)
-        else:
-            print("CivitAI returned HTTP %s for collection %s (no collection "
-                  "with that ID also looks like this when it is not yours)"
-                  % (error.code, args.collection), file=sys.stderr)
-        return 1
+        # The public Collections API has no member-listing route at all, and
+        # private collections 404 the metadata call even with a valid token:
+        # fall back to the caller's liked models, which is where the
+        # website's own collection view reads from.
+        if error.code not in (401, 403, 404):
+            print("CivitAI returned HTTP %s for collection %s" % (
+                error.code, args.collection), file=sys.stderr)
+            return 1
+        print(f"# collection {args.collection} is not API-readable "
+              f"(HTTP {error.code}); using your liked models instead",
+              file=sys.stderr)
+        items = fetch_liked_models(args.token, types)
+        source = "liked models"
+
     matched = select(items, types, base_filters)
 
     if args.download_to:
         download_to(matched, args.token, args.download_to)
         return 0
     if args.json:
-        print(json.dumps(matched, indent=2))
+        print(json.dumps({"source": source, "models": matched}, indent=2))
         return 0
     if args.env:
         print_env(matched)
@@ -237,7 +305,7 @@ def main(argv=None) -> int:
     grouped = group_ids(matched)
     for style, ids in sorted(grouped.items()):
         print(f"{style}: {','.join(ids)}")
-    print(f"# {len(matched)} matched model(s) in collection {args.collection}")
+    print(f"# {len(matched)} matched model(s) from {source}")
     return 0
 
 

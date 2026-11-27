@@ -157,5 +157,46 @@ class Downloads(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(tmp, "h3.safetensors.partial")))
 
 
+class FavoritesFallback(unittest.TestCase):
+    def test_404_collection_falls_back_to_likes_with_paging(self):
+        import urllib.error
+
+        def raise_404(*a, **k):
+            raise urllib.error.HTTPError(None, 404, "Not Found", {}, io.StringIO())
+
+        pages = [
+            {"items": collection_items_fixture()[:2],
+             "metadata": {"nextPage": "https://civitai.com/api/v1/models?cursor=1"}},
+            {"items": collection_items_fixture()[2:],
+             "metadata": {}},
+        ]
+        with mock.patch.object(mod, "fetch_items", side_effect=raise_404), \
+                mock.patch.object(mod, "api_get_json", side_effect=pages) as get, \
+                redirect_stdout(io.StringIO()) as captured:
+            code = mod.main(["14817728", "--token", "tok", "--ids"])
+        self.assertEqual(code, 0)
+        out = captured.getvalue()
+        self.assertIn("liked models", out)
+        self.assertIn("LORA: 11,33,44", out)
+        self.assertIn("CHECKPOINT: 22", out)
+        # second page carries the token and cursor
+        self.assertIn("token=tok", get.call_args_list[1][0][0])
+        self.assertIn("cursor=1", get.call_args_list[1][0][0])
+
+    def test_liked_query_sets_favorites_and_repeated_types(self):
+        seen: list = []
+
+        def fake_get(url):
+            seen.append(url)
+            return {"items": [], "metadata": {}}
+
+        with mock.patch.object(mod, "api_get_json", side_effect=fake_get):
+            mod.fetch_liked_models("tok", ("LORA", "CHECKPOINT"))
+        url = seen[0]
+        self.assertIn("favorites=True", url)
+        self.assertIn("types=LORA", url)
+        self.assertIn("types=Checkpoint", url)  # exact-case enum
+
+
 if __name__ == "__main__":
     unittest.main()
