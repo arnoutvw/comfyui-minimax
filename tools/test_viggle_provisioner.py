@@ -66,6 +66,12 @@ def check(provisioner):
             env = dict(os.environ)
             env.pop('download_viggle_animate', None)
             env.pop('minimax_quant', None)
+            # Default-on community flags (FoxFur H3 Image Edit etc.) would
+            # queue their own models into every case here; the Viggle suite
+            # claims a clean baseline, so hold them at false for the run.
+            for key in ('download_foxfur_h3_image', 'download_dasiwa_h3',
+                        'download_qwen_image', 'download_flux2_klein'):
+                env[key] = 'false'
             env['download_minimax_h3'] = str(minimax).lower()
             if flag is not None:
                 env['download_viggle_animate'] = flag

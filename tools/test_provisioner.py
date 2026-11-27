@@ -124,6 +124,30 @@ UPSCALING_WORKFLOWS = {
 REFMOD_NODE = "https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod.git|22ca77e247375dd47fc7340286b5f391887d3410"
 REFMOD_WORKFLOWS = {"MiniMax - RefMod.json"} | {f"RefMod Studio/RefMod - {kind}.json" for kind in ("Images", "Video", "Audio")}
 
+# Community-workflow node packs (2026-11). Always-on ones sit in repos,
+# flag-gated ones in custom_nodes.flag_repos, all pinned to HEAD at merge.
+PIXAROMA_NODE = "https://github.com/pixaroma/ComfyUI-Pixaroma.git|396c712be926bddaf67979c542ed1d0aeb103e49"
+PROMPT_IDE_NODE = "https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE.git|c1667471203bc3afd0385e0711230ec968ff3dae"
+ANIME_CADENCE_NODE = "https://github.com/tazmannner/ComfyUI-H3-AnimeCadence.git|bfc249ed2e356c7354869d1a8a23885345f6794f"
+EASY_USE_NODE = "https://github.com/yolain/ComfyUI-Easy-Use.git|f141539dfea4e69ac742967d5380cf97d60c007d"
+USE_EVERYWHERE_NODE = "https://github.com/chrisgoringe/cg-use-everywhere.git|c598ea8287d605b7798e2aa1f5e7ed5c3116f8c8"
+VNCCS_NODE = "https://github.com/AHEKOT/ComfyUI_VNCCS_Utils.git|e4ea9ea703c23a33fbb75dd96ae0d1dcb31b123c"
+AUSBOSS_NODE = "https://github.com/ausboss/ComfyUI-AusBoss.git|9c2fa1e4542180d6fc06e763e4cd50754793c073"
+DASIWA_NODE = "https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes.git|43ea8c83d9c0751d44cde5c264b7ed3c7286c1a6"
+GGUF_NODE = "https://github.com/city96/ComfyUI-GGUF.git|6ea2651e7df66d7585f6ffee804b20e92fb38b8a"
+IMPACT_PACK_NODE = "https://github.com/ltdrdata/ComfyUI-Impact-Pack.git|4d9530b22225fd0d3b70d533cdf5346b73fd02e1"
+IMPACT_SUBPACK_NODE = "https://github.com/ltdrdata/ComfyUI-Impact-Subpack.git|b4bf952cde06df01eb3deff27d6dc6a9fc9d464a"
+ESSENTIALS_NODE = "https://github.com/cubiq/ComfyUI_essentials.git|9d9f4bedfc9f0321c19faf71855e228c93bd0dc9"
+ALWAYS_ON_NODES = [
+    PIXAROMA_NODE, PROMPT_IDE_NODE, ANIME_CADENCE_NODE,
+    EASY_USE_NODE, USE_EVERYWHERE_NODE, VNCCS_NODE,
+]
+FLAG_REPOS = {
+    "download_qwen_image": [AUSBOSS_NODE],
+    "download_dasiwa_h3": [DASIWA_NODE, GGUF_NODE],
+    "download_flux2_klein": [IMPACT_PACK_NODE, IMPACT_SUBPACK_NODE, ESSENTIALS_NODE],
+}
+
 CHARACTER_LORA_PLACEHOLDER = "Your_Character_LoRA_Here.safetensors"
 
 # label, minimax_quant, expected profile, expected warning fragment. The false
@@ -521,8 +545,11 @@ def main() -> int:
     assert custom_nodes.get("repos") == [
         LATENT_UPSCALER_NODE, REFMOD_NODE,
         RES4LYF_NODE, NVIDIA_VFX_NODE,
-    ], (
+    ] + ALWAYS_ON_NODES, (
         f"template custom-node list must preserve exact pins, got {custom_nodes}"
+    )
+    assert custom_nodes.get("flag_repos") == FLAG_REPOS, (
+        f"flag_repos must preserve exact pins, got {custom_nodes.get('flag_repos')}"
     )
     assert "profile_repos" not in custom_nodes, (
         "HyperFlow profile node pack must be removed")

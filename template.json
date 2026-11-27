@@ -43,6 +43,30 @@
         "p-h3-image_vae_int8_convrot.safetensors",
         "p-h3-image_prompt_upsampler_int8_convrot.safetensors"
       ]
+    },
+    "download_foxfur_h3_image": {
+      "default": true,
+      "folders": [
+        "FoxFur H3 Image Edit"
+      ]
+    },
+    "download_dasiwa_h3": {
+      "default": false,
+      "folders": [
+        "DaSiWa H3"
+      ]
+    },
+    "download_qwen_image": {
+      "default": false,
+      "folders": [
+        "Qwen Image 2.1"
+      ]
+    },
+    "download_flux2_klein": {
+      "default": false,
+      "folders": [
+        "Flux 2 Klein"
+      ]
     }
   },
   "swap_groups": [
@@ -117,8 +141,28 @@
       "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git|d7c01b9011f2e8439493f6c02c29995a27df276f",
       "https://github.com/Luisacaotica/ComfyUI-MiniMaxH3Mod.git|22ca77e247375dd47fc7340286b5f391887d3410",
       "https://github.com/ClownsharkBatwing/RES4LYF.git|56e44755d866c87ff9cb4b6608c8e42155db6ecc",
-      "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git|38d790ded00650681fa3645362efe28c8560cf40"
-    ]
+      "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git|38d790ded00650681fa3645362efe28c8560cf40",
+      "https://github.com/pixaroma/ComfyUI-Pixaroma.git|396c712be926bddaf67979c542ed1d0aeb103e49",
+      "https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE.git|c1667471203bc3afd0385e0711230ec968ff3dae",
+      "https://github.com/tazmannner/ComfyUI-H3-AnimeCadence.git|bfc249ed2e356c7354869d1a8a23885345f6794f",
+      "https://github.com/yolain/ComfyUI-Easy-Use.git|f141539dfea4e69ac742967d5380cf97d60c007d",
+      "https://github.com/chrisgoringe/cg-use-everywhere.git|c598ea8287d605b7798e2aa1f5e7ed5c3116f8c8",
+      "https://github.com/AHEKOT/ComfyUI_VNCCS_Utils.git|e4ea9ea703c23a33fbb75dd96ae0d1dcb31b123c"
+    ],
+    "flag_repos": {
+      "download_qwen_image": [
+        "https://github.com/ausboss/ComfyUI-AusBoss.git|9c2fa1e4542180d6fc06e763e4cd50754793c073"
+      ],
+      "download_dasiwa_h3": [
+        "https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes.git|43ea8c83d9c0751d44cde5c264b7ed3c7286c1a6",
+        "https://github.com/city96/ComfyUI-GGUF.git|6ea2651e7df66d7585f6ffee804b20e92fb38b8a"
+      ],
+      "download_flux2_klein": [
+        "https://github.com/ltdrdata/ComfyUI-Impact-Pack.git|4d9530b22225fd0d3b70d533cdf5346b73fd02e1",
+        "https://github.com/ltdrdata/ComfyUI-Impact-Subpack.git|b4bf952cde06df01eb3deff27d6dc6a9fc9d464a",
+        "https://github.com/cubiq/ComfyUI_essentials.git|9d9f4bedfc9f0321c19faf71855e228c93bd0dc9"
+      ]
+    }
   },
   "sage": true,
   "comfy_extra_args": "--disable-dynamic-vram",

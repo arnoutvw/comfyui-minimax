@@ -64,9 +64,13 @@ class MiniMaxImageProvisioning(unittest.TestCase):
             manifest = root / 'manifest.tsv'
             env = dict(os.environ)
             for key in ('download_minimax_image', 'minimax_quant',
-                        'download_p_h3_image', 'download_viggle_animate',
-                        'download_foxfur_h3_image'):
+                        'download_p_h3_image', 'download_viggle_animate'):
                 env.pop(key, None)
+            # Default-on community flags: unset means enabled, so this suite
+            # holds them at false to keep its own baseline exact.
+            for key in ('download_foxfur_h3_image', 'download_dasiwa_h3',
+                        'download_qwen_image', 'download_flux2_klein'):
+                env[key] = 'false'
             env['download_minimax_h3'] = minimax
             if flag is not None:
                 env['download_minimax_image'] = flag
