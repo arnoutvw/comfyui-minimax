@@ -147,7 +147,11 @@
       "https://github.com/yolain/ComfyUI-Easy-Use.git|f141539dfea4e69ac742967d5380cf97d60c007d",
       "https://github.com/chrisgoringe/cg-use-everywhere.git|c598ea8287d605b7798e2aa1f5e7ed5c3116f8c8",
       "https://github.com/AHEKOT/ComfyUI_VNCCS_Utils.git|e4ea9ea703c23a33fbb75dd96ae0d1dcb31b123c",
-      "https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder.git|22e719fe89336c628383363182a4da3cb58d4f9b"
+      "https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder.git|22e719fe89336c628383363182a4da3cb58d4f9b",
+      "https://github.com/willmiao/ComfyUI-Lora-Manager.git|a3d13593e3174e4dfa8d5a3aac8a80e239c5faac",
+      "https://github.com/BAIKEMARK/ComfyUI-Civitai-Toolkit.git|c1589348ff3ecbb07f326a833936e692fec4fa2d",
+      "https://github.com/jnxmx/ComfyUI_HuggingFace_Downloader.git|6341f0d5315a101e58fe872ad26b43f066d0238c",
+      "https://github.com/boredofnames/ComfyUI-ntfy.git|6614788cfcf16db01f1729ea6c396327dc8e878e"
     ],
     "flag_repos": {
       "download_qwen_image": [

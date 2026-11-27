@@ -157,6 +157,19 @@ VFI_NODE = (
     "https://github.com/GACLove/ComfyUI-VFI.git|"
     "6176a430f12cd16003f4664c1e3c6af8e96cc3c6"
 )
+# General-utility packs requested 2026-11-27 (Lora Manager, CivitAI toolkit,
+# HuggingFace downloader, ntfy notifications). Workflow-independent, so they
+# ride the always-on list.
+UTILITY_NODES = [
+    ("https://github.com/willmiao/ComfyUI-Lora-Manager.git|"
+     "a3d13593e3174e4dfa8d5a3aac8a80e239c5faac"),
+    ("https://github.com/BAIKEMARK/ComfyUI-Civitai-Toolkit.git|"
+     "c1589348ff3ecbb07f326a833936e692fec4fa2d"),
+    ("https://github.com/jnxmx/ComfyUI_HuggingFace_Downloader.git|"
+     "6341f0d5315a101e58fe872ad26b43f066d0238c"),
+    ("https://github.com/boredofnames/ComfyUI-ntfy.git|"
+     "6614788cfcf16db01f1729ea6c396327dc8e878e"),
+]
 FLAG_REPOS = {
     "download_qwen_image": [AUSBOSS_NODE],
     "download_flux2_klein": [IMPACT_PACK_NODE, IMPACT_SUBPACK_NODE, ESSENTIALS_NODE],
@@ -577,7 +590,7 @@ def main() -> int:
     assert custom_nodes.get("repos") == [
         LATENT_UPSCALER_NODE, REFMOD_NODE,
         RES4LYF_NODE, NVIDIA_VFX_NODE,
-    ] + ALWAYS_ON_NODES + [FANTASTIC_NODE], (
+    ] + ALWAYS_ON_NODES + [FANTASTIC_NODE] + UTILITY_NODES, (
         f"template custom-node list must preserve exact pins, got {custom_nodes}"
     )
     assert custom_nodes.get("flag_repos") == FLAG_REPOS, (
