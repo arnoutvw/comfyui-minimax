@@ -4,7 +4,7 @@
     {
       "id": "minimax-h3-image-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - I2V - Auto Prompt.json",
-      "title": "MiniMax H3 image to video · Auto Prompt",
+      "title": "MiniMax H3 image to video \u00b7 Auto Prompt",
       "description": "Animate any image with MiniMax H3 while AI writes the prompt. Photo-to-video with sound for AI influencers, characters and cartoons.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -138,7 +138,7 @@
     {
       "id": "minimax-h3-reference-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
-      "title": "MiniMax H3 reference to video · Auto Prompt",
+      "title": "MiniMax H3 reference to video \u00b7 Auto Prompt",
       "description": "Consistent AI characters in video: give MiniMax H3 image, video or audio references and let AI write the prompt. Sound included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -252,7 +252,7 @@
     {
       "id": "minimax-h3-text-to-video-auto-prompt",
       "file": "workflows/MiniMax H3/MiniMax - T2V - Auto Prompt.json",
-      "title": "MiniMax H3 text to video · Auto Prompt",
+      "title": "MiniMax H3 text to video \u00b7 Auto Prompt",
       "description": "Text-to-video with MiniMax H3 where AI writes the prompt for you. Give a simple idea and get an AI video with sound in ComfyUI.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -513,7 +513,7 @@
     {
       "id": "minimax-h3-image-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 image to video · Auto Prompt + upscale",
+      "title": "MiniMax H3 image to video \u00b7 Auto Prompt + upscale",
       "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then a 2x upscale sharpens it. Great for AI influencers and cartoons.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -649,7 +649,7 @@
     {
       "id": "minimax-h3-reference-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 reference to video · Auto Prompt + upscale",
+      "title": "MiniMax H3 reference to video \u00b7 Auto Prompt + upscale",
       "description": "MiniMax H3 reference-to-video with auto prompting and a 2x upscale. Keep your AI character consistent in sharp AI video with sound.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -719,7 +719,7 @@
     {
       "id": "minimax-h3-text-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Auto Prompt - Upscaling.json",
-      "title": "MiniMax H3 text to video · Auto Prompt + upscale",
+      "title": "MiniMax H3 text to video \u00b7 Auto Prompt + upscale",
       "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then a 2x upscale sharpens the AI video. Audio included.",
       "model": "MiniMax H3",
       "output": "Video",
@@ -999,6 +999,159 @@
           "value": "simple"
         }
       ]
+    },
+    {
+      "id": "minimax-h3-seed-hunter",
+      "file": "workflows/MiniMax H3/FoxFurEssence H3 Seed Hunter v3.json",
+      "title": "MiniMax H3 Seed Hunter \u00b7 seamless continuation + upscaling",
+      "description": "FoXFurEssence's Seed Hunter: continue any existing video seamlessly from its last frames, or generate, upscale and interpolate H3 video with voice cloning in one graph.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "seed hunter",
+        "video continuation",
+        "upscaling",
+        "audio cloning",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-27T00:00:00Z",
+      "notes": [
+        "The RIFE preview widget (flownet.pkl) ships as a demo toggle; switch it to the interpolated rife_v4.26 model or any RIFE checkpoint already in your models/frame_interpolation folder.",
+        "DaSiWa- and Singularity-style finetunes load through the toggle panel: point the model dropdown at what you have installed."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Audio",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "Seed Hunter is an all-in-one H3 video studio: seamless video continuation from an existing clip, single-pass generations with no upscale, audio voice cloning from a reference, a three-stage preview/upscale pipeline with the H3 latent upscaler, RIFE interpolation and character or style RefMods. Toggle any stage off to run it lean."
+    },
+    {
+      "id": "h3-image-edit-foxfuressence",
+      "file": "workflows/FoxFur H3 Image Edit/H3 Image Edit FoxFurEssence v1.1.json",
+      "title": "H3 Image Edit \u00b7 FoxFurEssence",
+      "description": "Edit any image with MiniMax H3 Image: keep the character's identity, add poses from a pose studio or backgrounds from a second reference.",
+      "model": "MiniMax H3 Image",
+      "output": "Image",
+      "tags": [
+        "MiniMax H3 Image",
+        "image edit",
+        "pose studio",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-27T00:00:00Z",
+      "notes": [],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Text"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "body": "An image-editing graph for MiniMax H3 Image with a Pose Studio node for controlled camera and body poses, a resolution panel that upscales the input to the 4-16MP working range, and a prompt IDE. Character identity stays anchored to your character sheet image."
+    },
+    {
+      "id": "dasiwa-minimaxh3-mythicalchemy",
+      "file": "workflows/DaSiWa H3/DaSiWa MiniMaxH3 MythicAlchemy C-MMH3-34.json",
+      "title": "DaSiWa MythicAlchemy \u00b7 H3 video all-in-one",
+      "description": "DaSiWa's MythicAlchemy: all five MiniMax H3 modes (T2VA, I2VA, L2VA, FL2VA, REF2VA) plus inpaint, frame interpolation and watermarking behind Director controls.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "DaSiWa",
+        "director",
+        "video",
+        "audio",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-27T00:00:00Z",
+      "notes": [
+        "The DaSiWa Hybrid v4 Turbo checkpoint downloads only when the download_dasiwa_h3 flag is set and a CIVITAI_TOKEN or CIVITAI_API_KEY is configured.",
+        "Optional stages (frame interpolation, upscale, watermark) are off by default."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Audio",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "MythicAlchemy wraps the native MiniMax H3 nodes in a Director/Guide panel: mode pills switch between text, image, latent, first-last-frame and full-reference generation; references get drag-and-drop lanes with trimming; audio references drive voice timbre; and the output stage offers RIFE interpolation, upscaling with model, RTX finishing and watermark overlays with an enhanced video encoder."
+    },
+    {
+      "id": "qwen-image-2.1-generate-edit",
+      "file": "workflows/Qwen Image 2.1/Qwen Image 2.1 - Generate + Edit (AusBoss).json",
+      "title": "Qwen Image 2.1 \u00b7 Generate + Edit",
+      "description": "AusBoss's panel-based Qwen Image 2.1 workflow: edit a loaded picture or generate a new one, with prompt enhancer, tiled upscale and a before/after comparer.",
+      "model": "Qwen Image 2.1",
+      "output": "Image",
+      "tags": [
+        "Qwen Image 2.1",
+        "image edit",
+        "image generation",
+        "upscale",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-27T00:00:00Z",
+      "notes": [
+        "Fast mode needs the Viggle turbo LoRA; the upscale stage needs the Restore LoRA. All three LoRAs download with the bundle."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Image",
+        "Text"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "body": "Four subgraph boxes carry the work: one crops your input to Qwen's size, one writes the prompt (auto-writes from a few words with the prompt enhancer), one samples, and one redraws the result larger in tiles. Switches toggle edit-vs-generate, auto prompt, tiled upscale and a fast 6-step mode."
+    },
+    {
+      "id": "flux2-klein-moody-f2k-edit",
+      "file": "workflows/Flux 2 Klein/Moody F2K Edit Workflow - V3.json",
+      "title": "Flux.2 Klein \u00b7 Moody F2K Edit",
+      "description": "Moody's Flux.2 Klein 9B edit workflow: edit your image and detail it at high resolution, with an SD-upscale plus face-detect inpaint detailer pass.",
+      "model": "Flux.2 Klein",
+      "output": "Image",
+      "tags": [
+        "Flux.2 Klein",
+        "image edit",
+        "upscale",
+        "detailer",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-11-27T00:00:00Z",
+      "notes": [
+        "The Moody Desire Mix v3 checkpoint downloads only when the download_flux2_klein flag is set and a CIVITAI_TOKEN or CIVITAI_API_KEY is configured.",
+        "The workflow ships a character-LoRA placeholder; drop your own LoRA under the Power Lora loaders."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Image",
+        "Text"
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "body": "The edit runs at Klein's working size, then a face-detect mask (Impact) isolates a detailer pass that restores skin and eyes at full strength, and an SD upscale with a two-model pipeline (Clear Reality plus Skin Contrast) finishes the picture."
     }
   ]
 }
