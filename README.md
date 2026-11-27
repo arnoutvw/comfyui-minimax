@@ -36,7 +36,8 @@ FYI: this template is built for CUDA 13.0 and above.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `download_minimax_h3` | false | Downloads the models and installs all fifteen workflows. Set it to true. |
+| `download_minimax_h3` | false | Downloads the models and installs the video workflows. Set it to true. Also rides the community DaSiWa MythicAlchemy and FoxFurEssence Seed Hunter workflows. |
+| `download_foxfur_h3_image` | true | Bundles the FoxFurEssence H3 Image Edit workflow (models/FoxFur H3 Image Edit folder). Set it to false to skip its models. |
 | `download_minimax_image` | false | Downloads MiniMax H3 Image and installs two workflows for it, text to image and image edit, under `MiniMax H3 Image`. Follows `minimax_quant`. Works independently of `download_minimax_h3`. |
 | `download_viggle_animate` | false | Downloads the pruned BF16 Viggle-Animate model, original full DMD LoRA, frozen conditioning, video VAE and RIFE 4.26 interpolation weights (`models/frame_interpolation`). No workflows ship for it, and this template does not install the Viggle node pack. Works independently of `download_minimax_h3`. |
 | `minimax_quant` | int8 | Which build to download: int8, fp8, nvfp4, or bf16 (also accepted as false) for the full base. You can leave this alone. |
@@ -44,6 +45,9 @@ FYI: this template is built for CUDA 13.0 and above.
 | `civitai_token` | empty | Your CivitAI API token |
 | `CIVITAI_LORAS` | empty | Comma-separated CivitAI version IDs. They go to `models/loras`. |
 | `CIVITAI_CHECKPOINTS` | empty | Comma-separated CivitAI version IDs. They go to `models/checkpoints`. |
+| `download_dasiwa_h3` | false | CivitAI gate for the DaSiWa Hybrid v4 Turbo checkpoint (version 3392061, into `models/diffusion_models`). Needs the `civitai_token` above. The workflow itself rides `download_minimax_h3`. |
+| `download_qwen_image` | false | Bundles the Qwen Image 2.1 Generate + Edit workflow with its diffusion, text encoder, VAE and three LoRAs. |
+| `download_flux2_klein` | false | Bundles the Moody F2K Edit workflow for Flux.2 Klein, plus its model set and Face-Detect detailer's `face_yolov8m.pt`. Its Moody Desire Mix v3 checkpoint (civitai 3063794, into `models/diffusion_models`) additionally needs the `civitai_token` above. |
 | `HF_TOKEN` | empty | Optional. Raises your Hugging Face rate limit, which makes a first boot less likely to stall. |
 
 About `minimax_quant`: the default int8 runs natively on every GPU RunPod rents and the workflows

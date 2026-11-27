@@ -5,7 +5,8 @@
   "flags": {
     "download_minimax_h3": {
       "folders": [
-        "MiniMax H3"
+        "MiniMax H3",
+        "DaSiWa H3"
       ],
       "extra_models": [
         "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
@@ -52,9 +53,7 @@
     },
     "download_dasiwa_h3": {
       "default": false,
-      "folders": [
-        "DaSiWa H3"
-      ]
+      "folders": []
     },
     "download_qwen_image": {
       "default": false,
@@ -153,14 +152,14 @@
       "download_qwen_image": [
         "https://github.com/ausboss/ComfyUI-AusBoss.git|9c2fa1e4542180d6fc06e763e4cd50754793c073"
       ],
-      "download_dasiwa_h3": [
-        "https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes.git|43ea8c83d9c0751d44cde5c264b7ed3c7286c1a6",
-        "https://github.com/city96/ComfyUI-GGUF.git|6ea2651e7df66d7585f6ffee804b20e92fb38b8a"
-      ],
       "download_flux2_klein": [
         "https://github.com/ltdrdata/ComfyUI-Impact-Pack.git|4d9530b22225fd0d3b70d533cdf5346b73fd02e1",
         "https://github.com/ltdrdata/ComfyUI-Impact-Subpack.git|b4bf952cde06df01eb3deff27d6dc6a9fc9d464a",
         "https://github.com/cubiq/ComfyUI_essentials.git|9d9f4bedfc9f0321c19faf71855e228c93bd0dc9"
+      ],
+      "download_minimax_h3": [
+        "https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes.git|43ea8c83d9c0751d44cde5c264b7ed3c7286c1a6",
+        "https://github.com/city96/ComfyUI-GGUF.git|6ea2651e7df66d7585f6ffee804b20e92fb38b8a"
       ]
     }
   },

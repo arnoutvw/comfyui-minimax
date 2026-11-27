@@ -39,6 +39,7 @@ TEXT_ENCODER = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
 NVFP4_ENCODER = "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
 QWEN3VL_8B_ENCODER = "qwen3vl_8b_int8_convrot.safetensors"
 SEED_HUNTER_WORKFLOWS = {"FoxFurEssence H3 Seed Hunter v3.json"}
+DASIWA_WORKFLOW = "workflows/DaSiWa H3/DaSiWa MiniMaxH3 MythicAlchemy C-MMH3-34.json"
 BF16_MODELS = {
     "fl2va": "minimax_h3_fl2va_bf16.safetensors",
     "ref2va": "minimax_h3_ref2va_bf16.safetensors",
@@ -144,8 +145,8 @@ ALWAYS_ON_NODES = [
 ]
 FLAG_REPOS = {
     "download_qwen_image": [AUSBOSS_NODE],
-    "download_dasiwa_h3": [DASIWA_NODE, GGUF_NODE],
     "download_flux2_klein": [IMPACT_PACK_NODE, IMPACT_SUBPACK_NODE, ESSENTIALS_NODE],
+    "download_minimax_h3": [DASIWA_NODE, GGUF_NODE],
 }
 
 CHARACTER_LORA_PLACEHOLDER = "Your_Character_LoRA_Here.safetensors"
@@ -304,6 +305,10 @@ def assert_source_workflows(registry: dict) -> None:
         f"missing={sorted(expected_workflows - found_workflows)}, "
         f"extra={sorted(found_workflows - expected_workflows)}"
     )
+    # DaSiWa ships in its own top-level folder but rides the video flag's
+    # folder list (it needs the stock H3 quant builds its loaders name);
+    # download_dasiwa_h3 gates only its civitai turbo checkpoint.
+    assert Path(DASIWA_WORKFLOW).is_file(), f"missing {DASIWA_WORKFLOW}"
 
     for workflow_file in workflow_files:
         doc = load_json(workflow_file, "workflow")
@@ -428,6 +433,15 @@ def main() -> int:
                          "written by the migration's slice A; this test only "
                          "goes green once the slices are integrated")
     registry = load_json(REPO / "src" / "models_registry.json", "registry")
+
+    # DaSiWa ships in its own top-level folder but rides the video flag's
+    # folder list (it needs the stock H3 quant builds its loaders name);
+    # download_dasiwa_h3 gates only its civitai turbo checkpoint.
+    assert "DaSiWa H3" in template["flags"]["download_minimax_h3"]["folders"], (
+        "DaSiWa H3 folder must ride download_minimax_h3")
+    assert template["flags"]["download_dasiwa_h3"]["folders"] == [], (
+        "download_dasiwa_h3 must scan no folders (civitai-gate flag only)")
+    assert "DaSiWa H3" not in template["flags"]["download_dasiwa_h3"]["folders"]
 
     assert_source_workflows(registry)
 

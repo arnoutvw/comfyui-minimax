@@ -1078,7 +1078,7 @@
       "status": "published",
       "publishedAt": "2026-11-27T00:00:00Z",
       "notes": [
-        "The DaSiWa Hybrid v4 Turbo checkpoint downloads only when the download_dasiwa_h3 flag is set and a CIVITAI_TOKEN or CIVITAI_API_KEY is configured.",
+        "The workflow ships with the download_minimax_h3 bundle: set download_minimax_h3 true for its stock models. The DaSiWa Hybrid v4 Turbo checkpoint additionally needs download_dasiwa_h3=true and CIVITAI_TOKEN (or CIVITAI_API_KEY).",
         "Optional stages (frame interpolation, upscale, watermark) are off by default."
       ],
       "difficulty": "Advanced",
