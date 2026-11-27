@@ -31,6 +31,7 @@ IMAGE = 'https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main'
 INT8 = 'minimax_h3_image_pruned_int8_convrot.safetensors'
 BF16 = 'minimax_h3_image_pruned_bf16.safetensors'
 TEXT_ENCODER = 'qwen3vl_32b_minimax_h3_int8_convrot.safetensors'
+NVFP4_ENCODER = 'qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors'
 SHARED = {
     TEXT_ENCODER: ('https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/'
                    f'text_encoders/{TEXT_ENCODER}', 'text_encoders'),
@@ -63,7 +64,8 @@ class MiniMaxImageProvisioning(unittest.TestCase):
             manifest = root / 'manifest.tsv'
             env = dict(os.environ)
             for key in ('download_minimax_image', 'minimax_quant',
-                        'download_p_h3_image', 'download_viggle_animate'):
+                        'download_p_h3_image', 'download_viggle_animate',
+                        'download_foxfur_h3_image'):
                 env.pop(key, None)
             env['download_minimax_h3'] = minimax
             if flag is not None:
@@ -107,7 +109,12 @@ class MiniMaxImageProvisioning(unittest.TestCase):
             }, quant)
         for name, (url, sub) in bundle(INT8).items() | bundle(BF16).items():
             self.assertEqual(registry[name], {'url': url, 'subdir': sub.split('/')[0]})
-        self.assertFalse(RETIRED & set(registry))
+        # The stock H3 Image workflows stay on the ostris VAE (see RETIRED in the
+        # workflow texts below); the retired basename returns for the community
+        # FoxFur edit workflow under its own flag (download_foxfur_h3_image).
+        self.assertEqual(registry.get('minimax_h3_image_vae_fp16.safetensors'),
+                         {'url': f'{IMAGE}/vae/minimax_h3_image_vae_fp16.safetensors',
+                          'subdir': 'vae', 'min_size_mb': 1000})
         on_disk = {p.relative_to(REPO / 'workflows').as_posix()
                    for p in (REPO / 'workflows' / FOLDER).glob('*.json')}
         self.assertEqual(on_disk, WORKFLOWS)
@@ -228,7 +235,10 @@ class MiniMaxImageProvisioning(unittest.TestCase):
                     {k: v for k, v in both_wf.items() if not k.startswith(f'{FOLDER}/')},
                     video_wf)
                 encoders = {n for n in both if n.startswith('qwen3vl')}
-                self.assertEqual(encoders, {TEXT_ENCODER})
+                # The Seed Hunter community workflow (bundled with the video
+                # flag's folder) loads the nvfp4 AWQ encoder alongside the
+                # stock int8 one; the image bundle must add no third encoder.
+                self.assertEqual(encoders, {TEXT_ENCODER, NVFP4_ENCODER})
 
 
 if __name__ == '__main__':

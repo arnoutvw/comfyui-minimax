@@ -34,6 +34,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_models import runtime_dir  # noqa: E402
 
 TEXT_ENCODER = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+# Community workflows add two used text encoders: the nvfp4 AWQ build the
+# Seed Hunter and DaSiWa graphs load, and the 8B Qwen-Image encoder.
+NVFP4_ENCODER = "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+QWEN3VL_8B_ENCODER = "qwen3vl_8b_int8_convrot.safetensors"
+SEED_HUNTER_WORKFLOWS = {"FoxFurEssence H3 Seed Hunter v3.json"}
 BF16_MODELS = {
     "fl2va": "minimax_h3_fl2va_bf16.safetensors",
     "ref2va": "minimax_h3_ref2va_bf16.safetensors",
@@ -265,7 +270,7 @@ def assert_source_workflows(registry: dict) -> None:
     workflow_files = sorted(workflow_root.rglob("*.json"))
     expected_workflows = set(SOURCE_WORKFLOW_DEFAULTS) | {
         f"Upscaling/{name}" for name in UPSCALING_WORKFLOWS
-    } | REFMOD_WORKFLOWS
+    } | REFMOD_WORKFLOWS | SEED_HUNTER_WORKFLOWS
     found_workflows = {
         workflow_file.relative_to(workflow_root).as_posix()
         for workflow_file in workflow_files
@@ -446,7 +451,8 @@ def main() -> int:
             f"expected {TEXT_ENCODER}"
         )
     strays = [b for b in registry
-              if b.startswith("qwen3vl") and b != TEXT_ENCODER]
+              if b.startswith("qwen3vl") and b != TEXT_ENCODER
+              and b not in (NVFP4_ENCODER, QWEN3VL_8B_ENCODER)]
     assert not strays, f"registry carries unused text encoders: {sorted(strays)}"
     print(f"✅ every model profile loads {TEXT_ENCODER}")
 
