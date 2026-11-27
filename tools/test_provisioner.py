@@ -143,10 +143,28 @@ ALWAYS_ON_NODES = [
     PIXAROMA_NODE, PROMPT_IDE_NODE, ANIME_CADENCE_NODE,
     EASY_USE_NODE, USE_EVERYWHERE_NODE, VNCCS_NODE,
 ]
+# MiniMaxH3MediaLoader / MiniMaxH3ReferenceSplitter live only here and both
+# default-on FoxFur workflows (Seed Hunter + H3 Image Edit) load them.
+FANTASTIC_NODE = (
+    "https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder.git|"
+    "22e719fe89336c628383363182a4da3cb58d4f9b"
+)
+FRAME_INTERP_NODE = (
+    "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation.git|"
+    "26545cc2dd95bc3d27f056016300673bdeee78f5"
+)
+VFI_NODE = (
+    "https://github.com/GACLove/ComfyUI-VFI.git|"
+    "6176a430f12cd16003f4664c1e3c6af8e96cc3c6"
+)
 FLAG_REPOS = {
     "download_qwen_image": [AUSBOSS_NODE],
     "download_flux2_klein": [IMPACT_PACK_NODE, IMPACT_SUBPACK_NODE, ESSENTIALS_NODE],
-    "download_minimax_h3": [DASIWA_NODE, GGUF_NODE],
+    # Seed Hunter's RIFE toggle uses the VFI node pack; DaSiWa's optional
+    # frame-interpolation stage uses the Fannovel16 pack and loader.
+    "download_minimax_h3": [
+        DASIWA_NODE, GGUF_NODE, FRAME_INTERP_NODE, VFI_NODE,
+    ],
 }
 
 CHARACTER_LORA_PLACEHOLDER = "Your_Character_LoRA_Here.safetensors"
@@ -559,7 +577,7 @@ def main() -> int:
     assert custom_nodes.get("repos") == [
         LATENT_UPSCALER_NODE, REFMOD_NODE,
         RES4LYF_NODE, NVIDIA_VFX_NODE,
-    ] + ALWAYS_ON_NODES, (
+    ] + ALWAYS_ON_NODES + [FANTASTIC_NODE], (
         f"template custom-node list must preserve exact pins, got {custom_nodes}"
     )
     assert custom_nodes.get("flag_repos") == FLAG_REPOS, (

@@ -35,10 +35,13 @@ fi
 # a clean pod never contacts civitai and boot is unaffected either way:
 # a failed fetch or a missing token only warns.
 #
-# Token: CIVITAI_TOKEN is the runtime's canonical name (civitai_env.sh maps
-# CIVITAI_API_KEY onto it, but that mapping happens later in start.sh's CivitAI
-# section, so BOTH spellings are accepted here). Civitai gates these files
-# behind login; without a token the download endpoint returns HTTP 401.
+# Token: CIVITAI_TOKEN is the runtime's canonical name; civitai_env.sh maps
+# CIVITAI_API_KEY onto it and then UNSETS CIVITAI_API_KEY (start.sh sources it
+# before the provisioner), so the hook sees the uppercase API spelling only on
+# boots where that mapping is skipped, and never the lowercase one — customers
+# keep `civitai_token` saved in RunPod template configs (it is the spelling the
+# README documents), so it is accepted here directly. Civitai gates these
+# files behind login; without any token the endpoint returns HTTP 401.
 civitai_fetch() {
     # $1 = models subdir, $2 = exact filename, $3 = civitai version ID,
     # $4 = floor in MB, $5 = owning flag name
@@ -58,6 +61,7 @@ civitai_fetch() {
         echo "🧹 civitai model $filename exists but is below the ${floor_mb}MB floor; re-fetching"
     fi
     token="${CIVITAI_TOKEN:-}"
+    if [ -z "$token" ]; then token="${civitai_token:-}"; fi
     if [ -z "$token" ]; then token="${CIVITAI_API_KEY:-}"; fi
     if [ -z "$token" ]; then
         echo "⚠️  $flag is enabled and $filename needs civitai, but no token is set."

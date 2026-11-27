@@ -146,7 +146,8 @@
       "https://github.com/tazmannner/ComfyUI-H3-AnimeCadence.git|bfc249ed2e356c7354869d1a8a23885345f6794f",
       "https://github.com/yolain/ComfyUI-Easy-Use.git|f141539dfea4e69ac742967d5380cf97d60c007d",
       "https://github.com/chrisgoringe/cg-use-everywhere.git|c598ea8287d605b7798e2aa1f5e7ed5c3116f8c8",
-      "https://github.com/AHEKOT/ComfyUI_VNCCS_Utils.git|e4ea9ea703c23a33fbb75dd96ae0d1dcb31b123c"
+      "https://github.com/AHEKOT/ComfyUI_VNCCS_Utils.git|e4ea9ea703c23a33fbb75dd96ae0d1dcb31b123c",
+      "https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder.git|22e719fe89336c628383363182a4da3cb58d4f9b"
     ],
     "flag_repos": {
       "download_qwen_image": [
@@ -159,7 +160,9 @@
       ],
       "download_minimax_h3": [
         "https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes.git|43ea8c83d9c0751d44cde5c264b7ed3c7286c1a6",
-        "https://github.com/city96/ComfyUI-GGUF.git|6ea2651e7df66d7585f6ffee804b20e92fb38b8a"
+        "https://github.com/city96/ComfyUI-GGUF.git|6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+        "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation.git|26545cc2dd95bc3d27f056016300673bdeee78f5",
+        "https://github.com/GACLove/ComfyUI-VFI.git|6176a430f12cd16003f4664c1e3c6af8e96cc3c6"
       ]
     }
   },

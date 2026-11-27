@@ -16,12 +16,12 @@ HOOK="$REPO/src/hooks/pre_download.sh"
 fail() { echo "FAIL: $*" >&2; exit 1; }
 pass=0
 TESTROOT=""
-finish() { echo "PASS: $pass/4 cases"; exit 0; }
+finish() { echo "PASS: $pass/5 cases"; exit 0; }
 
 run_case() {
     # $1 = flag value to export, $2 = token value ("" for none),
     # $3 = optional preseed name written under $root/ before the hook runs
-    local flag_env="$1" token_env="$2" preseed="${3:-}"
+    local flag_env="$1" token_env="$2" preseed="${3:-}" token_pair="${4:-}"
     local root
     root="$(mktemp -d "${TMPDIR:-/tmp}/civitai-test.XXXXXX")"
     mkdir -p "$root/models/diffusion_models" "$root/bin"
@@ -53,6 +53,9 @@ STUB
             unset download_dasiwa_h3
         fi
         if [ -n "$token_env" ]; then export CIVITAI_TOKEN="$token_env"; fi
+        # $4 lets a case pass a raw NAME=VALUE token spelling, e.g. the
+        # lowercase `civitai_token` the README documents.
+        if [ -n "$token_pair" ]; then export "$token_pair"; fi
         if [ "$preseed" = "floor-file" ]; then
             mkdir -p "$root/persist/models/diffusion_models"
             FLOOR_FILE="$root/persist/models/diffusion_models/dasiwa_minimax_h3_ref2va_v4_pruned_turbo_int8.safetensors" python3 -c "
@@ -90,6 +93,12 @@ run_case "true" ""
 grep -q "CIVITAI" "$ROOT/logs/warn.log" || fail "case 2: warning does not name the token env var"
 [ ! -f "$DEST" ] || fail "case 2: file published without a token"
 pass=$((pass+1)); echo "ok case 2 (missing token: warned, nothing fetched)"
+
+# Case 2b: token only under the lowercase `civitai_token` name the README
+# documents -> the hook must still resolve it and fetch.
+run_case "true" "" "" "civitai_token=lowercase-tok"
+[ -f "$CLOG" ] || fail "case 2b: hook ignored the lowercase civitai_token env var"
+pass=$((pass+1)); echo "ok case 2b (lowercase civitai_token accepted)"
 
 # Case 3: flag true, token set, file already at the floor (pre-seeded inside
 # run_case, before the hook sources)
