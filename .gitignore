@@ -30,3 +30,6 @@ CHANGELOG.md
 docs/
 
 /internal_docs/
+
+# Personal civitai collection dumps (scraped via browser session)
+civitai-collection-*.json

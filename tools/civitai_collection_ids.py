@@ -212,10 +212,86 @@ def print_env(matched: list) -> None:
         print(f"CIVITAI_CHECKPOINTS={','.join(checkpoints)}")
 
 
+def load_collection_json(path: str) -> list:
+    """Rows of a browser-dumped collection (trpc-go/model.getAll items).
+
+    Playwright session dump; each row: {id, name, type, versionId, baseModel}.
+    This is the only route CivitAI leaves for private collections: the
+    public API carries no member listing, so the collection page's own
+    /api/trpc-go/model.getAll response is scraped and saved as JSON.
+    """
+    with open(path, encoding="utf-8") as handle:
+        rows = json.load(handle)
+    items = []
+    for row in rows:
+        version_id = row.get("version_id") or row.get("versionId")
+        if version_id is None:
+            continue
+        version_id = int(version_id)
+        base = row.get("baseModel") or ""
+        if not row.get("baseModels") and base:
+            row = {**row, "baseModels": [base]}
+        items.append({
+            "id": row.get("id"),
+            "name": row.get("name"),
+            "type": (row.get("type") or "?").upper(),
+            "baseModel": base,
+            "baseModels": [base] if base else [],
+            "version_file": None,
+            "version_id": version_id,
+            "downloadUrl": f"https://civitai.com/api/download/models/{version_id}",
+        })
+    return items
+
+
+def select_rows(rows: list, types: tuple, base_filters: tuple) -> list:
+    matched = []
+    for row in rows:
+        if types and (row.get("type") or "").upper() not in types:
+            continue
+        bases = {b.lower() for b in (row.get("baseModels") or [])}
+        if row.get("baseModel"):
+            bases.add(str(row["baseModel"]).lower())
+        if base_filters and not any(any(f in b for b in bases) for f in base_filters):
+            continue
+        matched.append({
+            "id": row.get("id"),
+            "name": row.get("name"),
+            "type": (row.get("type") or "?").upper(),
+            "versionId": row["version_id"],
+            "baseModel": row.get("baseModel"),
+            "file": None,
+            "sizeKB": None,
+            "downloadUrl": row["downloadUrl"],
+        })
+    return matched
+
+
+def filename_for_version(version_id: int, token: str) -> dict:
+    """Primary file of a version via the public model-versions endpoint."""
+    try:
+        data = api_get_json(api_url(f"model-versions/{version_id}", token))
+        return primary_file(data)
+    except (urllib.error.HTTPError, urllib.error.URLError, ValueError):
+        return {}
+
+
 def download_to(matched: list, token: str, directory: str) -> None:
     os.makedirs(directory, exist_ok=True)
     for entry in matched:
-        name = re.sub(r"[^\w.\-]+", "_", entry.get("file") or f"model-{entry['versionId']}.safetensors")
+        if entry.get("file"):
+            name = entry["file"]
+        else:
+            file = filename_for_version(entry["versionId"], token)
+            name = file.get("name")
+            if not name:
+                report = f"model-{entry['versionId']}.safetensors"
+                print(f"warn: no filename for version {entry['versionId']}; using {report}",
+                      file=sys.stderr)
+                name = report
+            if entry.get("sizeKB") is None:
+                entry["sizeKB"] = file.get("sizeKB")
+        name = re.sub(r"[^\w.\-]+", "_", name)
         dest = os.path.join(directory, name)
         size_kb = entry.get("sizeKB") or 0
         floor = int(size_kb * 1024 * 0.9)
@@ -226,13 +302,29 @@ def download_to(matched: list, token: str, directory: str) -> None:
         if "token=" not in url:
             url = f"{url}{'&' if '?' in url else '?'}token={token}"
         print(f"get  {name} ({size_kb // 1024} MB)")
-        request = urllib.request.Request(url)
-        with urllib.request.urlopen(request, timeout=120) as response, open(dest + ".partial", "wb") as out:
-            while True:
-                chunk = response.read(1 << 20)
-                if not chunk:
-                    break
-                out.write(chunk)
+        # civitai's edge 403s the default Python-urllib user agent; every
+        # request carries the tool's own UA to get through.
+        request = urllib.request.Request(url, headers={"User-Agent": "civitai-collection-ids/1"})
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response, open(dest + ".partial", "wb") as out:
+                while True:
+                    chunk = response.read(1 << 20)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+        except urllib.error.HTTPError as error:
+            if os.path.exists(dest + ".partial"):
+                os.remove(dest + ".partial")
+            note = ("gated (early access / region block / not in your account's "
+                    "scopes)" if error.code in (403, 401) else "HTTP %s" % error.code)
+            print(f"warn: {name} download failed: {note}", file=sys.stderr)
+            continue
+        got = os.path.getsize(dest + ".partial")
+        if got < max(floor, 1024):
+            os.remove(dest + ".partial")
+            print(f"warn: {name} undersized ({got} bytes, floor {max(floor, 1024)}); discarded",
+                  file=sys.stderr)
+            continue
         os.replace(dest + ".partial", dest)
 
 
@@ -249,6 +341,9 @@ def main(argv=None) -> int:
                         help="comma-separated base-model substrings, e.g. minimax,flux")
     parser.add_argument("--all-types", action="store_true",
                         help="no type filter")
+    parser.add_argument("--collection-json", metavar="FILE",
+                        help="browser-dumped collection rows (see module docstring); "
+                             "when given, the API collection/likes fetch is skipped")
     parser.add_argument("--env", action="store_true",
                         help="print CIVITAI_LORAS / CIVITAI_CHECKPOINTS lines")
     parser.add_argument("--ids", action="store_true", help="(default) print version IDs")
@@ -266,6 +361,32 @@ def main(argv=None) -> int:
         t.strip().upper() for t in args.types.split(",") if t.strip())
     base_filters = tuple(
         b.strip().lower() for b in args.base.split(",") if b.strip())
+
+    if args.collection_json:
+        matched = select_rows(load_collection_json(args.collection_json),
+                              types, base_filters)
+        source = f"collection dump {args.collection_json}"
+
+        if args.download_to:
+            download_to(matched, args.token, args.download_to)
+            return 0
+        if args.json:
+            print(json.dumps({"source": source, "models": matched}, indent=2))
+            return 0
+        if args.env:
+            print_env(matched)
+            return 0
+        if args.url_only:
+            for entry in matched:
+                print(entry["downloadUrl"] + (
+                    "&token=" + args.token if "?" in entry["downloadUrl"]
+                    else "?token=" + args.token))
+            return 0
+        grouped = group_ids(matched)
+        for style, ids in sorted(grouped.items()):
+            print(f"{style}: {','.join(ids)}")
+        print(f"# {len(matched)} matched model(s) from {source}")
+        return 0
 
     try:
         items = fetch_items(args.collection, args.token)
