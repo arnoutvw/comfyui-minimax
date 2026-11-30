@@ -68,7 +68,29 @@ ENV TEMPLATE_URL=${TEMPLATE_URL}
 # v7): a tag cut purely to pick up a MiniMaxRefPack release lands on the same
 # repo commit as the tag before it, so tag -> commit does NOT identify an
 # image's node set. Read the pack HEADs off the build log, not off git.
-ADD https://api.github.com/repos/Hearmeman24/ComfyUI-MiniMaxRefPack/git/refs/heads/main /tmp/minimax_refpack.ref
+# Cache-buster, on MiniMaxRefPack only. The four third-party packs do not
+# version-gate a model release, which is why this image shipped without one.
+# MiniMaxRefPack is different: it is ours, it is under active development, and
+# a workflow in this repo is saved against its widget list. ComfyUI restores
+# widgets POSITIONALLY, so a rebuild that silently reused a months-old cached
+# clone would hand the shipped R2V workflow a node whose widget order predates
+# the file, and the graph would come back with values in the wrong boxes. This
+# ADD makes the layer track that pack's main. It is one RUN, so a push there
+# re-clones all six at their current HEADs — that is the wan shape, and the
+# packs are unpinned either way. Corollary, and it has bitten twice now (v6,
+# v7): a tag cut purely to pick up a MiniMaxRefPack release lands on the same
+# repo commit as the tag before it, so tag -> commit does NOT identify an
+# image's node set. Read the pack HEADs off the build log, not off git.
+#
+# Remote ADD is no longer usable here: the unauthenticated GitHub API 403s
+# some CI runners under its secondary rate limits, and a failed ADD fails the
+# whole build. curl with a fallback keeps the layer key working; when the API
+# refuses, the placeholder keeps the previous cache key so the build proceeds
+# with the cached RefPack clone rather than dying.
+RUN curl -sfL --retry 3 --max-time 20 \
+        https://api.github.com/repos/Hearmeman24/ComfyUI-MiniMaxRefPack/git/refs/heads/main \
+        -o /tmp/minimax_refpack.ref \
+    || echo 'upstream-api-blocked' > /tmp/minimax_refpack.ref
 # PIP_CONSTRAINT (base-owned) applies to every requirements install below.
 RUN for repo in \
     https://github.com/kijai/ComfyUI-KJNodes.git \
