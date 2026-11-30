@@ -19,6 +19,12 @@
 ARG BASE_IMAGE=hearmeman/comfyui-base:cu130-comfy0.45.0-989d93d0-torch2.11.0
 FROM ${BASE_IMAGE}
 
+# The repo the baked entrypoint syncs into /comfyui-minimax at boot. CI sets
+# this to the repository the image is being built from, so a fork-built image
+# boots the fork, not upstream (src/start_script.sh falls back to this env).
+ARG TEMPLATE_URL=https://github.com/Hearmeman24/comfyui-minimax.git
+ENV TEMPLATE_URL=${TEMPLATE_URL}
+
 # The minimax node set, culled 2026-08-13 to the packs the shipped workflows
 # actually resolve nodes from. Five packs ARE load-bearing. Four for the
 # bundled T2V/I2V workflows: KJNodes (ModelPreviewOverrideKJ, StringConstant,

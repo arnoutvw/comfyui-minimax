@@ -92,7 +92,9 @@ jobs:
         with:
           context: .
           push: ${{ github.ref == 'refs/heads/master' || github.ref_type == 'tag' }}
-          build-args: BASE_IMAGE=${{ steps.base.outputs.image }}
+          build-args: |
+            BASE_IMAGE=${{ steps.base.outputs.image }}
+            TEMPLATE_URL=https://github.com/${{ github.repository }}.git
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

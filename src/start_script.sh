@@ -20,8 +20,12 @@
 # shared start.sh; it is not duplicated here.
 
 TEMPLATE_DIR=/comfyui-minimax
-TEMPLATE_URL=https://github.com/Hearmeman24/comfyui-minimax.git
-TEMPLATE_BRANCH=master    # minimax's default branch is master, not main
+# The template repo the pod syncs into /comfyui-minimax on every boot. The
+# default is the upstream template; a fork-built image bakes its own repo URL
+# in via the Dockerfile's TEMPLATE_URL ARG, and a pod can still override it
+# per-deploy with a TEMPLATE_URL env var on the RunPod template.
+TEMPLATE_URL="${TEMPLATE_URL:-https://github.com/Hearmeman24/comfyui-minimax.git}"
+TEMPLATE_BRANCH="${TEMPLATE_BRANCH:-master}"    # minimax's default branch is master, not main
 RUNTIME_DIR=/comfyui-runtime
 RUNTIME_URL=https://github.com/Hearmeman24/comfyui-runtime.git
 
