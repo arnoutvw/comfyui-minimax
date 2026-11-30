@@ -33,3 +33,6 @@ docs/
 
 # Personal civitai collection dumps (scraped via browser session)
 civitai-collection-*.json
+
+# Playwright MCP session artifacts (screenshots, snapshots, console logs)
+.playwright-mcp/
